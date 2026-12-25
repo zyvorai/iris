@@ -3,11 +3,11 @@ module github.com/zyvorai/iris
 go 1.27.0
 
 require (
-	k8s.io/api v0.37.2
-	k8s.io/apimachinery v0.37.2
-	k8s.io/client-go v0.37.2
-	modernc.org/sqlite v1.63.0
-	sigs.k8s.io/gateway-api v1.7.0
+	k8s.io/api v0.37.4
+	k8s.io/apimachinery v0.37.4
+	k8s.io/client-go v0.37.4
+	modernc.org/sqlite v1.64.0
+	sigs.k8s.io/gateway-api v1.7.1
 )
 
 require (
