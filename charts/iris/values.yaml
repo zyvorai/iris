@@ -8,11 +8,11 @@ replicaCount: 1
 image:
   controller:
     repository: ghcr.io/zyvorai/iris-controller
-    tag: "0.2.0"
+    tag: "0.2.4"
     pullPolicy: IfNotPresent
   server:
     repository: ghcr.io/zyvorai/iris-server
-    tag: "0.2.0"
+    tag: "0.2.4"
     pullPolicy: IfNotPresent
 
 serviceAccount:

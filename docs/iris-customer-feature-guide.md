@@ -37,7 +37,7 @@ This is the customer-facing onboarding guide — how to access the product, your
 **Your first workflows**
 
 - **Install and open Iris**
-  1. Install the chart: `helm install iris oci://ghcr.io/zyvorai/charts/iris --version 0.2.0 --namespace iris-system --create-namespace`.
+  1. Install the chart: `helm install iris oci://ghcr.io/zyvorai/charts/iris --version 0.2.4 --namespace iris-system --create-namespace --set image.controller.tag=0.2.4 --set image.server.tag=0.2.4`.
   1. Wait for rollout: `kubectl -n iris-system rollout status deployment/iris`.
   1. Open the Nebula UI at `https://<node-ip>:31847` — discovery starts automatically across every namespace.
 - **Review the discovery queue and publish an app**
@@ -243,7 +243,7 @@ _Time-limited share links, a full audit trail, and personal launch memory._
 _Ship Iris with a Helm chart, monitor it with Prometheus, and run it on a lean stack._
 
 - **Helm Chart Install** — One helm install deploys the Go controller and Rust server, published as an OCI Helm chart. — _Stand up the whole application layer in a single command._
-  - **How:** `helm install iris oci://ghcr.io/zyvorai/charts/iris --version 0.2.0 --namespace iris-system --create-namespace`.
+  - **How:** `helm install iris oci://ghcr.io/zyvorai/charts/iris --version 0.2.4 --namespace iris-system --create-namespace --set image.controller.tag=0.2.4 --set image.server.tag=0.2.4`.
 - **Prometheus Metrics** — Exposes a /metrics endpoint with app totals, audit counters, and uptime, plus a /api/v1/stats summary. — _Wire Iris straight into your existing monitoring._
   - **How:** Scrape `GET /metrics` (`iris_apps_total`, audit counters, uptime); catalog summary at `GET /api/v1/stats`.
 - **Lightweight SQLite Catalog** — Controller and server share a single SQLite catalog on a PVC — no external database to run. — _Minimal moving parts and dependencies to operate._

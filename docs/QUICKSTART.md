@@ -2,11 +2,15 @@
 
 ## 1. Install
 
+The published 0.2.4 chart's default image tag (`0.2.0`) is not published, so set both tags.
+
 ```bash
 helm install iris oci://ghcr.io/zyvorai/charts/iris \
-  --version 0.2.0 \
+  --version 0.2.4 \
   --namespace iris-system \
-  --create-namespace
+  --create-namespace \
+  --set image.controller.tag=0.2.4 \
+  --set image.server.tag=0.2.4
 ```
 
 ## 2. Verify
