@@ -1,6 +1,6 @@
 # Iris: support subscriptions
 
-Iris is source-available software. Running it requires a commercial license from Zyvor (sales@zyvor.dev).
+Iris is source-available software. Running it beyond the free grants of the [Free Use Addendum](https://github.com/zyvorai/iris/blob/main/FREE-USE-ADDENDUM.md) requires a commercial license from Zyvor (sales@zyvor.dev).
 
 Teams that want supported releases and defined response targets can buy an annual **support subscription** from Zyvor.
 
