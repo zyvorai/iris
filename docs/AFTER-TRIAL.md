@@ -1,6 +1,6 @@
 # Licensing
 
-Iris is source-available under the [Zyvor Production Licence v2.0](../LICENSE). A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0 (https://zyvor.dev/buy).
+Iris is source-available under the [Zyvor Production Licence v2.0](../LICENSE). Under the [Free Use Addendum](https://github.com/zyvorai/iris/blob/main/FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed.
 
 Build from
 source or use published container images, then install with Helm as described in
