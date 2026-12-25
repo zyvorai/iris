@@ -1,114 +1,56 @@
-# Iris
+<div align="center">
 
-[![License: Zyvor Production](https://img.shields.io/badge/license-Zyvor%20Production%201.0-blue.svg)](LICENSE)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/social/iris-banner-dark.png">
+  <img src="docs/social/iris-banner-light.png" width="840" alt="Iris: one front door for your apps, an application layer for Kubernetes.">
+</picture>
 
-**The application operating layer for Kubernetes.**
+[![CI](https://github.com/zyvorai/iris/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/iris/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/zyvorai/iris?label=release&color=0071e3)](https://github.com/zyvorai/iris/releases)
+[![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
+[Quickstart](#quickstart) &nbsp;·&nbsp; [Documentation](docs/README.md) &nbsp;·&nbsp; [API](docs/api.md) &nbsp;·&nbsp; [Feature guide](docs/iris-customer-feature-guide.md)
 
-## 📖 Feature Guide
+</div>
 
-**[Iris — Customer Feature Guide](docs/iris-customer-feature-guide.md)** — a complete, customer-facing reference covering all **60 features** across **12 areas**, grounded in the product's actual capabilities. Also available as a print-ready **[PDF](docs/iris-customer-feature-guide.pdf)**.
+Iris discovers the dashboards, APIs and internal tools running in a Kubernetes cluster and gives users a permanent front door to open them without `kubectl port-forward`.
 
-**[Customer manual (page-by-page)](docs/customer/README.md)** — getting started, admin basics, and a guide for every product surface (PDFs under `docs/customer/pdf/`).
+## Quickstart
 
-**Every Application. One Door.**
+Install the published chart from GHCR. Set the image tags: the chart's default tag is not published.
 
-Iris transforms Kubernetes from an infrastructure platform into an application platform — auto-discovering every dashboard, API, and internal tool, then giving users a permanent front door to launch software without `kubectl port-forward`.
-
-```text
-┌──────────────────────────────────────────────────────────────┐
-│  Experience   Launchpad · App catalog · Health · Gateway     │
-├──────────────────────────────────────────────────────────────┤
-│  Discovery    Continuous cluster scan · annotation-aware     │
-├──────────────────────────────────────────────────────────────┤
-│  Zyra AI      Fleet insight · Spotlight NL · diagnose flows  │
-├──────────────────────────────────────────────────────────────┤
-│  Platform     Zeus OS application layer · Helm · Go/Rust   │
-└──────────────────────────────────────────────────────────────┘
+```bash
+helm install iris oci://ghcr.io/zyvorai/charts/iris \
+  --version 0.2.4 \
+  --namespace iris-system --create-namespace \
+  --set controller.publicBaseUrl=https://<node-ip>:31847 \
+  --set image.controller.tag=0.2.4 \
+  --set image.server.tag=0.2.4
 ```
 
----
-
-## Why Iris
-
-| Problem | Iris answer |
-|---------|---------------|
-| "Where is Grafana?" every Monday | Living app catalog with one-click launch |
-| Bookmark sprawl and tribal knowledge | Permanent URLs — cluster self-documents |
-| Port-forward culture | Gateway front door to every workload |
-| Infrastructure UX ≠ human UX | macOS Launchpad mental model for K8s |
-| Apps exist but aren't discoverable | Continuous discovery across namespaces |
-| Raw probe errors and namespace archaeology | Zyra AI explains fleet health in plain language |
-
-**Not** a dashboard. **Not** an ingress controller. **The** application memory for your clusters.
-
----
-
-## Platform at a Glance
-
-| Layer | What's in the repo |
-|-------|-------------------|
-| **Controller** | Go discovery + gateway — `controller/`, `cmd/` |
-| **API** | Rust REST + gateway — `crates/iris-api`, `crates/iris-gateway` |
-| **UI** | React Nebula launchpad — `ui/` |
-| **Zyra AI** | Insight APIs + Spotlight NL search — `crates/iris-core/src/insight.rs`, `docs/ui.md` |
-| **Charts** | Helm install — `charts/iris/` |
-| **Deploy** | Remote k3s scripts — `scripts/` |
-
----
-
-## Quick Start
+Or build from source and use the local chart. The pods use local images named `iris-controller` and `iris-server`; `./scripts/deploy-remote.sh <host> <user>` builds them on a k3s host and installs.
 
 ```bash
 git clone https://github.com/zyvorai/iris.git && cd iris
-
-# Install from GHCR (chart + images)
-helm install iris oci://ghcr.io/zyvorai/charts/iris \
-  --version 0.2.0 \
-  --namespace iris-system --create-namespace \
-  --set controller.publicBaseUrl=https://<node-ip>:31847
-
-# Or build from source and use the local chart
-make build
-helm install iris ./charts/iris \
-  -n iris-system --create-namespace \
-  --set global.domain=iris.local \
-  --set controller.publicBaseUrl=https://<node-ip>:31847 \
-  --set image.controller.repository=iris-controller \
-  --set image.server.repository=iris-server \
-  --set image.controller.pullPolicy=Never \
-  --set image.server.pullPolicy=Never
-
-# Remote k3s deploy (builds images on the target host)
 ./scripts/deploy-remote.sh <host> <user>
-
-# Local smoke
-./scripts/smoke-test.sh
-# → https://localhost:31847
 ```
 
-Optional LLM for Zyra AI (rule-based fallback works without a key):
+`./scripts/smoke-test.sh` checks a locally built server: it seeds demo data, exercises the API and gateway, then stops it.
 
-```bash
-export IRIS_LLM_API_URL=https://api.openai.com/v1
-export IRIS_LLM_API_KEY=sk-...
-./scripts/deploy-remote.sh <host> <user>
-# Or local Ollama: ./scripts/setup-ollama-remote.sh <host> <user>
-```
+Zyra AI works without a key (rule-based fallback). To use a model, export `IRIS_LLM_API_URL` and `IRIS_LLM_API_KEY` before deploying, or run `./scripts/setup-ollama-remote.sh <host> <user>`.
 
-| Scenario | Path |
-|----------|------|
-| **Developer guide** | [docs/development.md](docs/development.md) |
-| **API reference** | [docs/api.md](docs/api.md) |
-| Architecture | [docs/architecture.md](docs/architecture.md) |
-| Install guide | [docs/install.md](docs/install.md) |
-| UI & Zyra AI | [docs/ui.md](docs/ui.md) |
-| Annotations | [docs/annotations.md](docs/annotations.md) |
-| User stories | [docs/USER_STORIES.md](docs/USER_STORIES.md) |
+## What you get
 
----
+| Feature | What it does |
+|---|---|
+| **App catalog** | A living catalog of what runs in the cluster, with one-click launch. |
+| **Permanent URLs** | A gateway front door to each workload, instead of port-forwarding. |
+| **Continuous discovery** | A Go controller scans across namespaces and is annotation-aware. [Annotations](docs/annotations.md) |
+| **Zyra AI** | Fleet insight, natural-language Spotlight search and diagnosis flows. [UI and Zyra AI](docs/ui.md) |
+| **Web launchpad** | A React UI served by a Rust API and gateway. |
+| **Helm install** | Chart in `charts/iris/`; an optional [Gateway API front door](docs/zyvor-stack.md). |
 
-## Architecture
+## How it works
 
 ```mermaid
 flowchart BT
@@ -118,51 +60,16 @@ flowchart BT
   Apps --> Iris --> K8s
 ```
 
-Humans ask: *Where is Grafana? Is it healthy? Can I open it?*  
-Iris answers — without namespace archaeology.
-
----
+The controller and CLI are in `controller/` and `cmd/`, the API and gateway in `crates/`, the UI in `ui/`. [Architecture](docs/architecture.md)
 
 ## Documentation
 
-| Goal | Document |
-|------|----------|
-| Docs index | [docs/README.md](docs/README.md) |
-| **Developer guide** | [docs/development.md](docs/development.md) |
-| **API reference** | [docs/api.md](docs/api.md) |
-| User stories & validation | [docs/USER_STORIES.md](docs/USER_STORIES.md) |
-| Full product deep dive | [docs/FULL_README_LEGACY.md](docs/FULL_README_LEGACY.md) |
-| Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Security | [SECURITY.md](SECURITY.md) |
-| Code of Conduct | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
-| Changelog | [CHANGELOG.md](CHANGELOG.md) |
-
-## Zyvor Platform Stack
-
-| Product | Role |
-|---------|------|
-| **hypercluster** | Bare-metal Kubernetes bootstrap |
-| **machina** | Physical hypervisor OS (libvirt/KVM) |
-| **zeus-os** | Cloud / KubeVirt control plane |
-| **iris** | Application layer for Kubernetes |
-| **forge** | AI infrastructure on Kubernetes |
-| **transiva / h2kvm** | Multi-cloud VM migration |
-| **guestkit** | Offline VM migration assurance |
-| **packetwolf** | Kernel-native network intelligence |
-| **Axiom** | Universal runtime portability |
-| **Veyron** | KubeVirt VM command center |
-| **IronWolf** | Metal3 bare-metal automation |
-| **zyvor-fabric** | systemd-native private cloud |
-
-→ [zyvor.dev](https://zyvor.dev)
-
----
-
-## Development
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and CI workflows. **`docs/` and this README are authoritative** for current behavior.
-
----
+| Topic | Pages |
+|---|---|
+| Start | [Install](docs/install.md) · [Customer manual](docs/customer/README.md) · [Feature guide (PDF)](docs/iris-customer-feature-guide.pdf) |
+| Build | [Development](docs/development.md) · [API](docs/api.md) · [Architecture](docs/architecture.md) |
+| Background | [User stories](docs/USER_STORIES.md) · [Full product deep dive](docs/FULL_README_LEGACY.md) · [Zyvor stack](docs/zyvor-stack.md) |
+| Project | [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) |
 
 ## Support
 
@@ -178,17 +85,3 @@ Licensed under the [Zyvor Production Licence v2.0](LICENSE) (SPDX `LicenseRef-Zy
 Copyright 2026 ZyvorAI Labs Private Limited. See [NOTICE](NOTICE).
 
 **Price:** INR 49,999 per cluster per year incl. 18% GST in India; US$504 per cluster per year excl. tax elsewhere. Buy: [zyvor.dev/buy](https://zyvor.dev/buy). Orders of USD 5,000 or more and quotes are invoiced in USD through Skydo.
-
-## Optional: Gateway API front door (Setura)
-
-Besides the classic Ingress, the Helm chart can expose the service through a [Setura](https://github.com/zyvorai/zyvor-setura-gateway) Gateway API front door. It is off by default and the Ingress is unchanged.
-
-```sh
-# once per cluster: install the Setura controller
-setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 --namespace setura-system | kubectl apply -f -
-
-# then switch the chart from Ingress to Gateway (enable one, not both)
-helm upgrade --install iris charts/iris --set gateway.enabled=true --set ingress.enabled=false
-```
-
-The Gateway and HTTPRoute mirror the Ingress hosts, paths and backends. Set `gateway.tls.enabled=true` for an HTTPS listener, and `gateway.backendTLS.enabled=true` (with a CA ConfigMap) to verify iris-server's HTTPS backend.
