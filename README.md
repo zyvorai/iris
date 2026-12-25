@@ -10,6 +10,8 @@
 
 </div>
 
+<p align="center"><b>Stop port-forwarding. Every tool in the cluster gets a door.</b></p>
+
 Iris discovers the dashboards, APIs and internal tools running in a Kubernetes cluster and gives users a permanent front door to open them without `kubectl port-forward`.
 
 ## Quickstart
@@ -38,14 +40,54 @@ Zyra AI works without a key (rule-based fallback). To use a model, export `IRIS_
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **App catalog** | A living catalog of what runs in the cluster, with one-click launch. |
-| **Permanent URLs** | A gateway front door to each workload, instead of port-forwarding. |
-| **Continuous discovery** | A Go controller scans across namespaces and is annotation-aware. [Annotations](docs/annotations.md) |
-| **Zyra AI** | Fleet insight, natural-language Spotlight search and diagnosis flows. [UI and Zyra AI](docs/ui.md) |
-| **Web launchpad** | A React UI served by a Rust API and gateway. |
-| **Helm install** | Chart in `charts/iris/`; an optional [Gateway API front door](docs/zyvor-stack.md). |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**App catalog**
+
+A living catalog of what runs in the cluster, with one-click launch.
+
+</td>
+<td width="33%" valign="top">
+
+**Permanent URLs**
+
+A gateway front door to each workload, instead of port-forwarding.
+
+</td>
+<td width="33%" valign="top">
+
+**Continuous discovery**
+
+A Go controller scans across namespaces and is annotation-aware. [Annotations](docs/annotations.md)
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Zyra AI**
+
+Fleet insight, natural-language Spotlight search and diagnosis flows. [UI and Zyra AI](docs/ui.md)
+
+</td>
+<td width="33%" valign="top">
+
+**Web launchpad**
+
+A React UI served by a Rust API and gateway.
+
+</td>
+<td width="33%" valign="top">
+
+**Helm install**
+
+Chart in `charts/iris/`; an optional [Gateway API front door](docs/zyvor-stack.md).
+
+</td>
+</tr>
+</table>
 
 ## How it works
 
