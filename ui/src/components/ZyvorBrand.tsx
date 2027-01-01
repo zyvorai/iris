@@ -1,8 +1,8 @@
-// Copyright 2026 ZyvorAI Labs Private Limited
+// Copyright 2027 ZyvorAI Labs Private Limited
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 export const ZYVOR_URL = 'https://zyvor.dev'
-export const ZYVOR_COPY = '© 2026'
+export const ZYVOR_COPY = '© 2027'
 
 export default function ZyvorFooter({ className = '' }: { className?: string }) {
   return (
